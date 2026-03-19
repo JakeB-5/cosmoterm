@@ -7,6 +7,7 @@ export async function fetchWeather(location = ''): Promise<WeatherData> {
 
   const res = await fetch(url, {
     headers: { 'User-Agent': 'cosmoterm/1.0' },
+    signal: AbortSignal.timeout(10_000),
   });
   if (!res.ok) throw new Error(`Weather API error: ${res.status}`);
   const data = await res.json();

@@ -1,6 +1,6 @@
 import type { NewsItem } from '../types.js';
 
-// Use Wikipedia current events RSS as a free, no-auth news source
+// Hacker News Firebase API - free, no auth required
 const NEWS_URLS = [
   {
     url: 'https://hacker-news.firebaseio.com/v0/topstories.json',
@@ -17,7 +17,7 @@ interface HnItem {
 }
 
 export async function fetchNews(limit = 5): Promise<NewsItem[]> {
-  const res = await fetch(NEWS_URLS[0].url);
+  const res = await fetch(NEWS_URLS[0].url, { signal: AbortSignal.timeout(10_000) });
   if (!res.ok) throw new Error(`News API error: ${res.status}`);
   const ids: number[] = await res.json();
 

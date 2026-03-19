@@ -30,7 +30,6 @@
     "ora": "^8.2.0",
     "boxen": "^8.0.0",
     "cli-table3": "^0.6.5",
-    "node-fetch": "^3.3.2",
     "figures": "^6.1.0"
   },
   "engines": {

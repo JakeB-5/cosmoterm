@@ -108,22 +108,15 @@ export function renderDashboard(data: DashboardData): string {
 
   const subtitle = chalk.gray.italic('  Real-time space & earth data in your terminal\n');
 
-  const sections = [
-    header,
-    subtitle,
-    DIVIDER,
-    renderApod(data.apod),
-    '',
-    renderIss(data.iss),
-    '',
-    renderWeather(data.weather),
-    '',
-    renderNews(data.news),
-    renderErrors(data.errors),
-    '',
-    DIVIDER,
-    chalk.gray(`  cosmoterm v1.0.0 • ${new Date().toLocaleString()}`),
-  ];
+  const sections: string[] = [header, subtitle, DIVIDER];
+
+  if (data.apod) sections.push(renderApod(data.apod), '');
+  if (data.iss) sections.push(renderIss(data.iss), '');
+  if (data.weather) sections.push(renderWeather(data.weather), '');
+  if (data.news.length > 0) sections.push(renderNews(data.news), '');
+  if (data.errors.length > 0) sections.push(renderErrors(data.errors));
+
+  sections.push(DIVIDER, chalk.gray(`  cosmoterm v1.0.0 • ${new Date().toLocaleString()}`));
 
   return sections.join('\n');
 }
